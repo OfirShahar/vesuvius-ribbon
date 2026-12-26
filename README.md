@@ -8,7 +8,17 @@ A strong surface signal can belong to the next sheet. Ribbon lets a reviewer com
 
 ## A 52 mm continuous edge on PHerc0211
 
+[View the surface comparison](https://ofirshahar.github.io/vesuvius-ribbon/) · [Inspect all 15 XY sections and six full-resolution surfaces](https://ofirshahar.github.io/vesuvius-ribbon/all.html)
+
 After withholding 24 rows of a published surface, we grew three consecutive strips without restarting from the reference. On **218.01 mm²** of evaluable cells, raw Ribbon placed all four corners within three voxels on **156.87 mm²**, compared with **130.97 mm²** for Recto Local Solver with its fibre step. Both covered the whole evaluation region. The largest connected close region was similar, 69.38 versus 66.43 mm². The learned export retained 188.33 mm², of which 144.80 mm² was close.
+
+[![PHerc. 211 surface textures, rejected regions and error maps](https://raw.githubusercontent.com/OfirShahar/vesuvius-ribbon/gh-pages/overview.png)](https://ofirshahar.github.io/vesuvius-ribbon/)
+
+[![Matched native XY sections at row 61, column 185, where both screens reject a close point](https://raw.githubusercontent.com/OfirShahar/vesuvius-ribbon/gh-pages/xy-61-185.png)](https://ofirshahar.github.io/vesuvius-ribbon/all.html#p61-185)
+
+At row 61, column 185, raw Ribbon is 1.9 voxels from the trace. Both screens discard this point. [See a retained error at row 76, column 146](https://ofirshahar.github.io/vesuvius-ribbon/all.html#p76-146).
+
+Images adapted from [PHerc. 211](https://scrollprize.org/data_browser/PHerc0211) © 2026 Vesuvius Challenge, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). G. Angelotti et al., [*Vesuvius Challenge - CT Scans of Herculaneum Papyri*](https://scrollprize.org/data). Surface sampling, local contrast, overlays and error maps by Ofir Itzhak Shahar. [Full credits, modifications and terms](https://ofirshahar.github.io/vesuvius-ribbon/#credits). These images are outside the MIT software license.
 
 ![One continuous edge with equal coverage and screened variants](docs/wide.png)
 
