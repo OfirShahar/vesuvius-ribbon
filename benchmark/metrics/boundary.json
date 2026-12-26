@@ -1,0 +1,436 @@
+{
+  "Ribbon": {
+    "sites": 696,
+    "covered": 696,
+    "overlap": 315,
+    "evaluable": 187,
+    "scored": 187,
+    "hits": 155,
+    "severe": 6,
+    "outside_sites": 381,
+    "outside_available": 381,
+    "far_sites": 381,
+    "full": {
+      "quads": 627,
+      "area": 20.609866752191017,
+      "plausible_area": 18.122835527465625,
+      "components": 2,
+      "largest": 18.102961704881242,
+      "plausible_quads": 558
+    },
+    "outside": {
+      "quads": 314,
+      "area": 10.511539628459765,
+      "plausible_area": 8.024508403734375,
+      "components": 3,
+      "largest": 5.715186780487501,
+      "plausible_quads": 245
+    },
+    "far": {
+      "quads": 314,
+      "area": 10.511539628459765,
+      "plausible_area": 8.024508403734375,
+      "components": 3,
+      "largest": 5.715186780487501,
+      "plausible_quads": 245
+    },
+    "visual_no_local_reference": {
+      "marked": 10,
+      "unique": 10,
+      "hits": 0,
+      "within10": 6,
+      "severe": 4
+    },
+    "visual": {
+      "marked": 18,
+      "unique": 18,
+      "multi": 0,
+      "hits": 5,
+      "within10": 14,
+      "severe": 4
+    }
+  },
+  "Checked": {
+    "sites": 696,
+    "covered": 297,
+    "overlap": 315,
+    "evaluable": 187,
+    "scored": 114,
+    "hits": 112,
+    "severe": 0,
+    "outside_sites": 381,
+    "outside_available": 123,
+    "far_sites": 123,
+    "full": {
+      "quads": 245,
+      "area": 7.984345734309375,
+      "plausible_area": 7.984345734309375,
+      "components": 2,
+      "largest": 7.764252339656247,
+      "plausible_quads": 245
+    },
+    "outside": {
+      "quads": 86,
+      "area": 2.9284700256843745,
+      "plausible_area": 2.9284700256843745,
+      "components": 2,
+      "largest": 2.847631001540625,
+      "plausible_quads": 86
+    },
+    "far": {
+      "quads": 86,
+      "area": 2.9284700256843745,
+      "plausible_area": 2.9284700256843745,
+      "components": 2,
+      "largest": 2.847631001540625,
+      "plausible_quads": 86
+    },
+    "visual_no_local_reference": {
+      "marked": 10,
+      "unique": 7,
+      "hits": 0,
+      "within10": 4,
+      "severe": 3
+    },
+    "visual": {
+      "marked": 18,
+      "unique": 12,
+      "multi": 0,
+      "hits": 2,
+      "within10": 9,
+      "severe": 3
+    }
+  },
+  "Recto": {
+    "sites": 696,
+    "covered": 696,
+    "overlap": 315,
+    "evaluable": 187,
+    "scored": 187,
+    "hits": 83,
+    "severe": 24,
+    "outside_sites": 381,
+    "outside_available": 381,
+    "far_sites": 381,
+    "full": {
+      "quads": 627,
+      "area": 24.592881906298437,
+      "plausible_area": 17.336968974188025,
+      "components": 5,
+      "largest": 13.478643717155474,
+      "plausible_quads": 528
+    },
+    "outside": {
+      "quads": 314,
+      "area": 13.216849419056166,
+      "plausible_area": 7.868578149399317,
+      "components": 5,
+      "largest": 5.77943025817758,
+      "plausible_quads": 242
+    },
+    "far": {
+      "quads": 314,
+      "area": 13.216849419056166,
+      "plausible_area": 7.868578149399317,
+      "components": 5,
+      "largest": 5.77943025817758,
+      "plausible_quads": 242
+    },
+    "visual_no_local_reference": {
+      "marked": 10,
+      "unique": 10,
+      "hits": 1,
+      "within10": 4,
+      "severe": 6
+    },
+    "visual": {
+      "marked": 18,
+      "unique": 18,
+      "multi": 0,
+      "hits": 5,
+      "within10": 10,
+      "severe": 8
+    }
+  },
+  "posthoc": {
+    "sites": 696,
+    "covered": 67,
+    "overlap": 315,
+    "evaluable": 187,
+    "scored": 47,
+    "hits": 46,
+    "severe": 0,
+    "outside_sites": 381,
+    "outside_available": 12,
+    "far_sites": 12,
+    "full": {
+      "quads": 25,
+      "area": 0.803836278675,
+      "plausible_area": 0.803836278675,
+      "components": 5,
+      "largest": 0.553152813834375,
+      "plausible_quads": 25
+    },
+    "outside": {
+      "quads": 5,
+      "area": 0.1705269236625,
+      "plausible_area": 0.1705269236625,
+      "components": 1,
+      "largest": 0.1705269236625,
+      "plausible_quads": 5
+    },
+    "far": {
+      "quads": 5,
+      "area": 0.1705269236625,
+      "plausible_area": 0.1705269236625,
+      "components": 1,
+      "largest": 0.1705269236625,
+      "plausible_quads": 5
+    },
+    "visual_no_local_reference": {
+      "marked": 10,
+      "unique": 0,
+      "hits": 0,
+      "within10": 0,
+      "severe": 0
+    },
+    "visual": {
+      "marked": 18,
+      "unique": 0,
+      "multi": 0,
+      "hits": 0,
+      "within10": 0,
+      "severe": 0
+    },
+    "historical": {
+      "0343-39-89-+1": [
+        [
+          4.0,
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "0343-39-89--1": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "0343-60-169-+1": [
+        [
+          60.0,
+          55.230769230769226,
+          0.0
+        ],
+        [
+          60.0,
+          55.0,
+          0.0
+        ]
+      ],
+      "0343-60-169--1": [
+        [
+          4.0,
+          4.0,
+          0.0
+        ],
+        [
+          4.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "0343-81-169-+1": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "0343-81-169--1": [
+        [
+          35.0,
+          35.0,
+          0.0
+        ],
+        [
+          35.0,
+          35.0,
+          0.0
+        ]
+      ],
+      "0306B-49-268-+1": [
+        [
+          5.0,
+          2.4444444444444446,
+          0.2222222222222222
+        ],
+        [
+          5.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "0306B-49-268--1": [
+        [
+          10.0,
+          1.1428571428571428,
+          3.9999999999999996
+        ],
+        [
+          10.0,
+          1.0,
+          5.0
+        ]
+      ],
+      "0306B-70-184-+1": [
+        [
+          54.0,
+          53.84615384615385,
+          0.0
+        ],
+        [
+          54.0,
+          54.0,
+          0.0
+        ]
+      ],
+      "0306B-70-184--1": [
+        [
+          65.0,
+          65.0,
+          0.0
+        ],
+        [
+          65.0,
+          65.0,
+          0.0
+        ]
+      ],
+      "0306B-91-184-+1": [
+        [
+          76.0,
+          76.0,
+          0.0
+        ],
+        [
+          76.0,
+          76.0,
+          0.0
+        ]
+      ],
+      "0306B-91-184--1": [
+        [
+          75.0,
+          75.0,
+          0.0
+        ],
+        [
+          75.0,
+          75.0,
+          0.0
+        ]
+      ],
+      "0211-43-80-+1": [
+        [
+          68.0,
+          62.30769230769231,
+          0.0
+        ],
+        [
+          68.0,
+          65.0,
+          0.0
+        ]
+      ],
+      "0211-43-80--1": [
+        [
+          57.0,
+          51.1,
+          0.0
+        ],
+        [
+          57.0,
+          51.0,
+          0.0
+        ]
+      ],
+      "0211-43-150-+1": [
+        [
+          44.0,
+          40.00000000000001,
+          0.0
+        ],
+        [
+          44.0,
+          40.0,
+          0.0
+        ]
+      ],
+      "0211-43-150--1": [
+        [
+          51.0,
+          33.01923076923077,
+          0.0
+        ],
+        [
+          51.0,
+          32.0,
+          0.0
+        ]
+      ],
+      "0211-43-220-+1": [
+        [
+          27.0,
+          27.0,
+          0.0
+        ],
+        [
+          27.0,
+          27.0,
+          0.0
+        ]
+      ],
+      "0211-43-220--1": [
+        [
+          13.0,
+          10.230769230769232,
+          0.0
+        ],
+        [
+          13.0,
+          13.0,
+          0.0
+        ]
+      ],
+      "pooled": [
+        [
+          648.0,
+          595.3219169719171,
+          4.222222222222221
+        ],
+        [
+          648.0,
+          601.0,
+          5.0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "PHerc0800": {
+    "raw": {
+      "cells": 21224,
+      "all_close": 12833,
+      "any_far": 1829,
+      "patches_without_cells": 0,
+      "patches_with_far_cell": 137
+    },
+    "checked": {
+      "cells": 14096,
+      "all_close": 10145,
+      "any_far": 219,
+      "patches_without_cells": 23,
+      "patches_with_far_cell": 51
+    },
+    "selected": {
+      "cells": 12846,
+      "all_close": 9620,
+      "any_far": 19,
+      "patches_without_cells": 13,
+      "patches_with_far_cell": 9
+    }
+  },
+  "PHerc1203": {
+    "raw": {
+      "cells": 4424,
+      "all_close": 2705,
+      "any_far": 449,
+      "patches_without_cells": 0,
+      "patches_with_far_cell": 34
+    },
+    "checked": {
+      "cells": 2674,
+      "all_close": 1982,
+      "any_far": 77,
+      "patches_without_cells": 5,
+      "patches_with_far_cell": 13
+    },
+    "selected": {
+      "cells": 2358,
+      "all_close": 1881,
+      "any_far": 9,
+      "patches_without_cells": 3,
+      "patches_with_far_cell": 1
+    }
+  }
+}
