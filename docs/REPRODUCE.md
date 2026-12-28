@@ -1,4 +1,6 @@
-# Reproduce the six comparisons
+# Reproduce the surface comparisons
+
+The separate [ink evaluation](INK.md#reproduce-the-results) includes an offline check and an optional full replay.
 
 ## Setup
 

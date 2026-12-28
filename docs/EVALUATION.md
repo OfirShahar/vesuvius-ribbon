@@ -66,8 +66,8 @@ The final screen kept 17,146 accurate vertices and discarded 3,743 accurate ones
 
 These results favor the combined screens over response strength alone on both objects. The test does not isolate which individual check helps most. The method was already informed by these bands. We subsequently tested the fixed policy on [a third object and smaller strips](COMMUNITY.md). The margin over support ranking shrank substantially.
 
-## Remaining evidence
+## Inspecting a path that drifts to a nearby layer
 
-The meshes might have been produced with some of the same M7 evidence. A plausible path can land on a neighboring layer, and the return check can reproduce the error. Inspect the positive row 49, column 268 example in the PHerc0306B XY gallery. The trimmed proposal departs from the reference. The background is M7. The [follow-up](COMMUNITY.md) adds native sections, surface views and a community comparison with shared seeds. Independent measures of usable extension or time saved remain open.
+The meshes might have been produced with some of the same M7 evidence. A plausible path can land on a neighboring layer, and the return check can reproduce the error. Inspect the positive row 49, column 268 example in the PHerc0306B XY gallery. The trimmed proposal departs from the reference. The background is M7. The [follow-up](COMMUNITY.md) adds native sections, surface views and a community comparison with shared seeds.
 
 [Machine-readable scores](../benchmark/metrics) · [Reproduction instructions](REPRODUCE.md)

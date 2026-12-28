@@ -26,7 +26,7 @@ Each policy starts from exactly the same raw proposals. The original support, de
 | Geometry score | 21,283 | 87 | 21,021 | 205 |
 | Geometry and M7 | **21,382** | **58** | **21,062** | **195** |
 
-Each column uses 24,048 positions. Large deviations fell from 201 to 40 on PHerc0800 and from 61 to 18 on PHerc1203 in the primary test. That is a pooled change from 1.09% to 0.24%, or 0.85 percentage points. With the stricter per-patch quota the counts fell to 145 and 50. The larger benefit comes from being able to redirect attention across patches. No time saving was measured.
+Each column uses 24,048 positions. Large deviations fell from 201 to 40 on PHerc0800 and from 61 to 18 on PHerc1203 in the primary test. That is a pooled change from 1.09% to 0.24%, or 0.85 percentage points. With the stricter per-patch quota the counts fell to 145 and 50. The larger benefit comes from letting the selector retain more positions on patches with stronger evidence.
 
 ## What will the command actually export?
 
@@ -39,7 +39,7 @@ A single threshold learned from the two development objects stops each path perm
 | Geometry | 22,860 | 20,211 | 60 | 23 | 1,832 | 1 |
 | Geometry and M7 | 22,866 | 20,311 | 46 | 17 | 1,888 | 2 |
 
-The learned export retains 69.34% of positions versus 72.93% for fixed checks. It gives up 673 close positions overall and 511 close endpoints. One patch loses all scored positions versus 14 with fixed checks. In an exploratory check of intact four-corner cells among the new rows, the learned export keeps 15,204 of 25,648 cells versus 16,770. Cells with any corner over ten voxels away fall from 296 to 28. Cells with all corners within three also fall from 12,127 to 11,501. These are overlapping reference-grid counts. They cannot establish new area or readable text.
+The learned export retains 69.34% of positions versus 72.93% for fixed checks. It gives up 673 close positions overall and 511 close endpoints. One patch loses all scored positions versus 14 with fixed checks. In an exploratory check of intact four-corner cells among the new rows, the learned export keeps 15,204 of 25,648 cells versus 16,770. Cells with any corner over ten voxels away fall from 296 to 28. Cells with all corners within three also fall from 12,127 to 11,501. These counts include overlapping cells from the reference grids.
 
 ## How it works
 

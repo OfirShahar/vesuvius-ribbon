@@ -1,16 +1,20 @@
 # Ribbon · short papyrus surface extensions
 
-**Grow a strip from three rows of a tifxyz mesh and decide where to stop.** Ribbon runs locally on a CPU. It uses registered M7 surface predictions, coordinates neighboring paths and writes separate proposals for inspection. The original mesh stays intact. The optional learned selector ships with two small coefficient files and retraining code. No GPU, ink labels or hosted model are needed.
+**Ribbon extends the edge of an existing papyrus mesh and scores where each path should stop.** Give it three rows of a tifxyz mesh and registered M7 surface predictions. It follows the local curvature, coordinates neighboring paths and writes a new strip in the original scan coordinates.
 
-A strong surface signal can belong to the next sheet. Ribbon lets a reviewer compare the raw front, fixed geometric checks and a learned selection in the same coordinate system. Inspect all extensions against the CT before merging.
+In a segmentation tool that reads tifxyz, load the proposed strip alongside the original mesh. Compare the full extension with strips screened by fixed checks or the learned selector. Use the risk map to decide where to inspect the CT before merging. The original mesh stays intact.
 
-[Try it on a real scroll](#quick-start) · [Compare against Recto](docs/WIDE.md) · [Retrain the selector](docs/RISK.md) · [License and input terms](docs/SOURCES.md)
+Ribbon runs locally on a CPU. The optional learned selector includes two small coefficient files and retraining code.
+
+[Try it on a real scroll](#quick-start) · [Compare against Recto](docs/WIDE.md) · [Check the ink results](docs/INK.md) · [Retrain the selector](docs/RISK.md) · [License and input terms](docs/SOURCES.md)
 
 ## A 52 mm continuous edge on PHerc0211
 
 [View the surface comparison](https://ofirshahar.github.io/vesuvius-ribbon/) · [Inspect all 15 XY sections and six full-resolution surfaces](https://ofirshahar.github.io/vesuvius-ribbon/all.html)
 
-After withholding 24 rows of a published surface, we grew three consecutive strips without restarting from the reference. On **218.01 mm²** of evaluable cells, raw Ribbon placed all four corners within three voxels on **156.87 mm²**, compared with **130.97 mm²** for Recto Local Solver with its fibre step. Both covered the whole evaluation region. The largest connected close region was similar, 69.38 versus 66.43 mm². The learned export retained 188.33 mm², of which 144.80 mm² was close.
+**Ribbon matched 25.90 mm² more of the withheld surface than Recto Local Solver with its fibre step.** Both methods covered the full 218.01 mm² evaluation region. Raw Ribbon placed all four corners of a cell within three voxels of the reference across **156.87 mm²**, compared with **130.97 mm²** for Recto.
+
+We withheld 24 rows of a published mesh and grew three consecutive strips from the same starting edge without restarting from the reference. The largest connected close region was similar, 69.38 versus 66.43 mm². The learned export retained 188.33 mm², of which 144.80 mm² was close.
 
 [![PHerc. 211 surface textures, rejected regions and error maps](https://raw.githubusercontent.com/OfirShahar/vesuvius-ribbon/gh-pages/overview.png)](https://ofirshahar.github.io/vesuvius-ribbon/)
 
@@ -22,15 +26,33 @@ Images adapted from [PHerc. 211](https://scrollprize.org/data_browser/PHerc0211)
 
 ![One continuous edge with equal coverage and screened variants](docs/wide.png)
 
-[Continuous test, failure cases and matched CT viewer instructions](docs/WIDE.md). This is one familiar scroll. Ribbon uses M7 and Recto uses CT. Shared evidence with the original mesh could affect agreement.
+Ribbon uses M7 predictions and Recto reads CT directly. The reference mesh may share evidence with M7. [Inspect the matched CT views and comparison protocol](docs/WIDE.md).
+
+## Does the extension preserve evidence of ink?
+
+In a **recent follow-up** to our submission, we found that Reader V3 distinguished labeled ink from blank papyrus better on Ribbon extensions than on extensions from our two-row control on PHerc. 841. The two methods performed similarly on PHerc. 1447.
+
+We regrew withheld sections of five published surfaces, sampled the CT along each extension and ran the same frozen ink detector on both versions. Both methods used the same M7 predictions. We switched off learned stopping to isolate the effect of the growth rule.
+
+| Reader V3 | Scored windows | Two-row control | Ribbon | Change in ROC AUC |
+|---|---:|---:|---:|---:|
+| PHerc. 841 | 52 | 0.6363 | 0.7111 | **+0.0748** |
+| PHerc. 1447 | 186 | 0.7828 | 0.7850 | +0.0022 |
+| Equal scroll mean | 238 | 0.7095 | 0.7480 | **+0.0385** |
+
+**Most of the gain came from one PHerc. 841 patch covered by three overlapping meshes.** The paired 95% spatial interval for the mean change was +0.0179 to +0.0570. Removing the smallest mesh (eight windows) reduced the gain to +0.0146 and the interval included zero. Reader V4 also improved on PHerc. 841 and declined slightly on PHerc. 1447, where the labels are model-assisted.
+
+[See the chart, both readers and sensitivity checks](docs/INK.md) · [Reproduce the evaluation](docs/INK.md#reproduce-the-results). Run `python -m benchmark.ink` offline with NumPy to check the table and intervals.
 
 ## Evidence from two held-out scrolls
 
-We trained on PHerc0175A and PHerc0306B, froze the models, then hid mesh rows on **458 complete ATLAS-15k patches** from PHerc0800 and PHerc1203. At the same number of positions per scroll and growth step, the geometry and M7 ranking retained **58 large deviations versus 262** for fixed checks, out of 24,048 positions. With counts fixed within each patch too, the improvement narrowed to **195 versus 262**. A large deviation means more than ten native voxels from the reference.
+**At equal coverage, the learned ranking retained 58 large deviations versus 262 for fixed checks** among 24,048 positions. The ranking combines local geometry with M7 evidence. This comparison held the count fixed for each scroll and growth step, so the selector could favor stronger patches. When each patch also had to retain the same count, large deviations fell from **262 to 195**.
+
+We trained on PHerc0175A and PHerc0306B, froze the models, then hid mesh rows on **458 complete ATLAS-15k patches** from PHerc0800 and PHerc1203. A large deviation means more than ten native voxels from the reference.
 
 ![Screening at identical counts](docs/risk.png)
 
-The practical export uses a fixed threshold so accepted paths stay connected to the seed. It kept 22,866 of 32,976 positions, including 46 large deviations. Fixed checks kept 24,048 with 262. The learned export also gave up 673 positions within three voxels of the reference. These are measurements of reference agreement. Actual correction time, sheet identity and recovery of new papyrus remain open questions.
+For mesh export, Ribbon stops each path at a fixed risk threshold so the retained strip stays connected to the seed. This kept 22,866 of 32,976 positions with 46 large deviations. Fixed checks kept 24,048 with 262. The learned rule traded some coverage for closer agreement, retaining 673 fewer positions within three voxels of the reference.
 
 [Held-out test and reproduction](docs/RISK.md) · [Growth algorithm](docs/METHOD.md) · [Earlier experiments](docs/EVALUATION.md) · [Community comparison](docs/COMMUNITY.md) · [Data and credits](docs/SOURCES.md)
 
@@ -42,7 +64,7 @@ The practical export uses a fixed threshold so accepted paths stay connected to 
 | A registered M7 prediction | A local, level-zero, uint8 Zarr v2 array gives surface evidence in ZYX order. |
 | Edge row and direction | Select the boundary to extend. By default Ribbon proposes eight new rows. |
 
-The public M7 model supplies the surface signal. Ribbon contributes the path update, coordination between neighboring paths, rejection checks and a learned stopping rule with separate mesh exports. It addresses local extension for review. It cannot initialize a whole scroll, guarantee sheet identity or recover letters.
+For a downstream pipeline, load `front.tifxyz` to apply your own screening or `selected.tifxyz` to use Ribbon’s learned stops. Both include the three seed rows for alignment. With `--risk m7`, the accompanying `selected.tifxyz/risk.tif` gives a score for each evaluated position on the new rows. [See all outputs and options](#use-your-own-surface).
 
 ## Quick start
 
@@ -94,7 +116,7 @@ With a three-row input alone, use edge 2 and direction 1, or edge 0 and directio
 
 Use `--risk m7` for the tested selector or `--risk geom` for the geometry ablation. Both require eight new rows. The selector omits the two outer columns on each side of a complete run, including next to holes. It can reject every new coordinate. Higher scores mean greater risk and have no probability interpretation. Omit the option for the original checks alone. [Try the real three-row example](docs/RISK.md#reproduce-on-a-cpu).
 
- Rejected coordinates are -1. A fully rejected extension still includes the seed rows. Use `--raw-only` for just the first two outputs. The code assumes correct scanner registration. It cannot detect a mismatch between two acquisitions with the same voxel pitch. Missing chunks can appear as background.
+Rejected coordinates are -1. A fully rejected extension still includes the seed rows. Use `--raw-only` for just the first two outputs. The code assumes correct scanner registration. It cannot detect a mismatch between two acquisitions with the same voxel pitch. Missing chunks can appear as background.
 
 ### Growing farther
 
@@ -131,9 +153,6 @@ We cut back two published meshes at six edges, grew in both directions and measu
 ![Endpoint agreement on all six bands, with nearest, two-row update and advancing front](docs/comparison.png)
 
 The optional checks kept 61.87% of evaluated vertices across all eight rows, with 87.42% agreement on the retained subset. In an exploratory comparison, selecting the same count separately at each distance using M7 support alone yielded 77.37%. The filters were developed after inspecting the experiment. The [full results](docs/EVALUATION.md) separate endpoint accuracy, accepted coverage and failure rates.
-
-These tests quantify geometric agreement with existing reconstructions. The references may share surface evidence with M7. We have yet to establish improved fiber continuity, new readable area, or an advantage over a production annotation tool.
-
 
 ## License and credit
 

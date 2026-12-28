@@ -17,6 +17,10 @@ Credit the Vesuvius Challenge, the institutions and contributors credited on the
 
 The source browsers list [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This experiment masked mesh rows, derived new proposals and measured agreement. The repository distributes code, checksums, aggregate charts, statistics and two fitted logistic models. Original meshes, source imagery, upstream model weights, and derived surface proposals remain separate. Respect the applicable attribution, reuse and scholarly publication terms when using the data and rendering examples.
 
+## Downstream ink evaluation
+
+The [follow-up sources](INK.md#sources) include PHerc. 841 and PHerc. 1447, the M7 surface predictions, YoussefMoNader’s model-assisted PHerc. 1447 surfaces and labels, and Domenico Russo’s Reader V3 and V4. We resampled CT along predicted and reference surfaces, scored ink rankings and summarized the measurements. Only statistics, a summary plot and input checksums accompany the code. The upstream data, models and labels retain their own terms.
+
 ## Additional comparison inputs
 
 [PHerc0211](https://scrollprize.org/data_browser/PHerc0211) uses mesh 20261028201525 registered to the original scan 20250821151803 at 9.362 µm, and the corresponding 20260413222639 M7 level zero. The original papyrus is held by the Biblioteca Nazionale di Napoli “Vittorio Emanuele III” (Officina dei Papiri Ercolanesi). Scan 20250720140115 was acquired at ESRF Grenoble. The [winners archive](https://scrollprize.org/winners) credits Priyank Aranke for the earlier PHerc. 211 First Letters result. All three objects use original level-zero masked CT from the Vesuvius Challenge open-data bucket. [Comparison hashes](../benchmark/cache.sha256) list the exact mesh files and sparse arrays. [Cache verification](../benchmark/cache.py) specifies their public locations. Generated XY sections and flattened surface views are local derivatives. Preserve data attribution and check rights separately before publishing them.
