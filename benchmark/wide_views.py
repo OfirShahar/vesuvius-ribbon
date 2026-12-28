@@ -8,6 +8,8 @@ from .sections import draw
 
 LABELS = {
     "published": "Published",
+    "half": "Halfway join",
+    "bridge": "Bridge",
     "recto": "Recto frame",
     "fibre": "Recto + fibre",
     "front": "Ribbon raw",
@@ -16,6 +18,8 @@ LABELS = {
 }
 COLORS = {
     "published": (249, 197, 99),
+    "half": (91, 158, 252),
+    "bridge": (129, 233, 143),
     "recto": (40, 167, 255),
     "fibre": (58, 129, 255),
     "front": (110, 237, 120),
@@ -34,17 +38,18 @@ def put(pic, x, y, s, color=WHITE, size=0.59):
     cv2.putText(pic, s, (x, y), cv2.FONT_HERSHEY_SIMPLEX, size, color, 1, cv2.LINE_AA)
 
 
-def surface(path, vol, g):
+def surface(path, vol, g, height=481, width=5581, first=2, factor=None):
     # With a one-pixel halo, gradients are continuous at tile boundaries.
-    factor = (len(g) - 1) // 26
+    if factor is None:
+        factor = (len(g) - 1) // 26
     valid = np.isfinite(g[..., 0]).astype(float)
     planes = np.nan_to_num(g.transpose(2, 0, 1)).astype(float)
-    intensity = np.full((481, 5581), np.nan)
-    for lo in range(0, 5581, 240):
-        hi = min(lo + 240, 5581)
+    intensity = np.full((height, width), np.nan)
+    for lo in range(0, width, 240):
+        hi = min(lo + 240, width)
         start = max(0, lo - 1)
-        y, x = np.mgrid[:481, start : min(5581, hi + 1)]
-        uv = np.stack([2 + y / 20, x / 20]) * factor
+        y, x = np.mgrid[:height, start : min(width, hi + 1)]
+        uv = np.stack([first + y / 20, x / 20]) * factor
         ok = map_coordinates(valid, uv, order=1) > 0.99999
         q = np.stack([map_coordinates(p, uv, order=1) for p in planes], axis=-1)
         q[~ok] = np.nan
@@ -61,8 +66,8 @@ def surface(path, vol, g):
     return out
 
 
-def section(path, vol, grids, r, c, out):
-    p = grids["published"][r - 53, c - COLS.start]
+def section(path, vol, grids, r, c, out, row0=53):
+    p = grids["published"][r - row0, c - COLS.start]
     if not np.isfinite(p).all():
         return None
     center = np.rint(p).astype(int)

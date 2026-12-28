@@ -16,3 +16,4 @@ proposal/
 /selection.json
 
 /long-proposal/
+!/ribbon/models/bridge.npz

@@ -1,6 +1,6 @@
 # Data, credits and scope
 
-Ribbon was developed by Ofir Itzhak Shahar with AI-assisted coding and analysis. All numerical processing runs locally with the included Python code.
+Ribbon was developed with AI-assisted coding and analysis. All numerical processing runs locally with the included Python code.
 
 ## Inputs
 
@@ -15,7 +15,7 @@ Credit Tony Li, OzanM., Yiheng Wang and PaulG. for the [Kaggle surface detection
 
 Credit the Vesuvius Challenge, the institutions and contributors credited on the source pages, the creators of the public meshes and the M7 surface prediction team. The [winners archive](https://scrollprize.org/winners) credits Erwin Nieuwlaar for First Letters on PHerc0343 and Liam Warner and Nicola Bodill for PHerc0306B. Their published discoveries predate this study.
 
-The source browsers list [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This experiment masked mesh rows, derived new proposals and measured agreement. The repository distributes code, checksums, aggregate charts, statistics and two fitted logistic models. Original meshes, source imagery, upstream model weights, and derived surface proposals remain separate. Respect the applicable attribution, reuse and scholarly publication terms when using the data and rendering examples.
+The source browsers list [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This experiment masked mesh rows, derived new proposals and measured agreement. The repository distributes code, checksums, aggregate charts, statistics, two fitted logistic models and the Bridge correction weights. Original meshes, source imagery, upstream model weights, and derived surface proposals remain separate. Respect the applicable attribution, reuse and scholarly publication terms when using the data and rendering examples.
 
 ## Downstream ink evaluation
 
@@ -27,7 +27,7 @@ The [follow-up sources](INK.md#sources) include PHerc. 841 and PHerc. 1447, the 
 
 ## ATLAS experiments and model provenance
 
-Credit Samir Lerognon (Qualzz20) for [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), whose dataset card lists MIT. Ribbon subsamples existing recto grids, hides rows and measures deviations from those grids. The included JSON fits use this supervision on [PHerc0175A](https://scrollprize.org/data_browser/PHerc0175A) and PHerc0306B. [PHerc0800](https://scrollprize.org/data_browser/PHerc0800) and [PHerc1203](https://scrollprize.org/data_browser/PHerc1203) are held out for the selector test. See [development inputs](ATLAS.md) and [transfer test](RISK.md). ATLAS terms do not replace the terms for source CT or third-party predictions. Obtain those inputs separately. No individual marks are included.
+Credit Samir Lerognon (Qualzz20) for [ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k), whose dataset card lists MIT. Ribbon subsamples existing recto grids, hides rows and measures deviations from those grids. The Bridge model and the included JSON fits use this supervision on [PHerc0175A](https://scrollprize.org/data_browser/PHerc0175A) and PHerc0306B. [PHerc0800](https://scrollprize.org/data_browser/PHerc0800) and [PHerc1203](https://scrollprize.org/data_browser/PHerc1203) are held out for both the selector and [gap repair](BRIDGE.md) tests. See [development inputs](ATLAS.md) and [transfer test](RISK.md). ATLAS terms do not replace the terms for source CT or third-party predictions. Obtain those inputs separately. No individual marks are included.
 
 The [continuous PHerc0211 test](WIDE.md) additionally calls the upstream fibre refinement on a saved Recto frame. [Wide input checksums](../benchmark/wide.sha256) cover the original mesh and the CT and M7 mirrors. No external solver code is included.
 
@@ -37,6 +37,6 @@ Local growth, mesh snapping and surface optimization have substantial prior work
 
 ## License scope
 
-The [MIT license](../LICENSE) applies to the rights held by Ofir Itzhak Shahar in Ribbon’s original code and documentation and the original fitted parameters in [both-geom.json](../ribbon/models/both-geom.json) and [both-m7.json](../ribbon/models/both-m7.json). The JSON files contain feature definitions by name, standardization statistics, logistic slopes, an intercept and a stopping threshold fitted here. They carry no third-party neural network checkpoint, scan, trace or individual label. [Fit procedure](RISK.md).
+The [MIT license](../LICENSE) applies to the rights held by the author in Ribbon’s original code and documentation and the original fitted parameters in [both-geom.json](../ribbon/models/both-geom.json) and [both-m7.json](../ribbon/models/both-m7.json). The same scope applies to the original [Bridge parameters](../ribbon/models/bridge.npz), trained here from initialization without third-party weights. The JSON files contain feature definitions by name, standardization statistics, logistic slopes, an intercept and a stopping threshold fitted here. They carry no third-party neural network checkpoint, scan, trace or individual label. [Fit procedure](RISK.md).
 
 This grant does not cover external inputs, upstream software, other parties’ rights or CT-derived images. [Vesuvius Challenge open data](https://github.com/ScrollPrize/open-data/blob/main/README.md) uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) with source-specific conditions. The demo requests the listed public files only with the fetch flag. Keep source notices, attribution, links and a description of modifications with any permitted reuse. Check applicable permissions separately before redistributing data or images or making a scholarly publication.

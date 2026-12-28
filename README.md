@@ -1,12 +1,28 @@
-# Ribbon · short papyrus surface extensions
+<h1 align="center">Ribbon</h1>
 
-**Ribbon extends the edge of an existing papyrus mesh and scores where each path should stop.** Give it three rows of a tifxyz mesh and registered M7 surface predictions. It follows the local curvature, coordinates neighboring paths and writes a new strip in the original scan coordinates.
+<p align="center"><strong>Extend and repair papyrus surfaces in the Vesuvius Challenge</strong></p>
 
-In a segmentation tool that reads tifxyz, load the proposed strip alongside the original mesh. Compare the full extension with strips screened by fixed checks or the learned selector. Use the risk map to decide where to inspect the CT before merging. The original mesh stays intact.
+<p align="center">
+  <a href="https://ofirshahar.github.io/vesuvius-ribbon/guide/"><strong>Interactive guide</strong></a> &nbsp; · &nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
+  <a href="https://ofirshahar.github.io/vesuvius-ribbon/">CT gallery</a> &nbsp; · &nbsp;
+  <a href="docs/BRIDGE.md">Gap repair</a> &nbsp; · &nbsp;
+  <a href="docs/SOURCES.md">Sources</a>
+</p>
 
-Ribbon runs locally on a CPU. The optional learned selector includes two small coefficient files and retraining code.
+[![Ribbon illustrated workflow. Extend an edge, screen paths and bridge a registered gap.](docs/ribbon.svg)](https://ofirshahar.github.io/vesuvius-ribbon/guide/)
 
-[Try it on a real scroll](#quick-start) · [Compare against Recto](docs/WIDE.md) · [Check the ink results](docs/INK.md) · [Retrain the selector](docs/RISK.md) · [License and input terms](docs/SOURCES.md)
+Ribbon takes three rows from a **tifxyz** mesh and follows **M7** surface predictions to extend the edge. Supply three rows on each side of a 12-row gap to propose a repair. Both workflows run on CPU and write a separate mesh for inspection in the original scan coordinates.
+
+## Results at a glance
+
+| Task | Comparison | Ribbon |
+|:---|:---|:---|
+| [Extend a 52 mm edge](#a-52-mm-continuous-edge-on-pherc0211) · PHerc. 211 | Recto with fibre refinement matched 130.97 mm² | **156.87 mm²** matched over the same 218.01 mm² |
+| [Screen extensions](#evidence-from-two-held-out-scrolls) · PHerc. 800 & 1203 | Fixed checks retained 262 large deviations | **58** at the same overall coverage |
+| [Bridge masked gaps](#repair-a-gap-from-both-ends) · PHerc. 800 & 1203 | Joining halfway gave 1,749 large errors | **502** across the same 39,528 sites |
+
+We hid rows of published meshes to compare each method against the same reference. A matching cell has all four corners within three voxels of the reference. A large error exceeds ten voxels. [See how the choice of surface affects ink detection](#does-the-extension-preserve-evidence-of-ink).
 
 ## A 52 mm continuous edge on PHerc0211
 
@@ -22,11 +38,33 @@ We withheld 24 rows of a published mesh and grew three consecutive strips from t
 
 At row 61, column 185, raw Ribbon is 1.9 voxels from the trace. Both screens discard this point. [See a retained error at row 76, column 146](https://ofirshahar.github.io/vesuvius-ribbon/all.html#p76-146).
 
-Images adapted from [PHerc. 211](https://scrollprize.org/data_browser/PHerc0211) © 2026 Vesuvius Challenge, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). G. Angelotti et al., [*Vesuvius Challenge - CT Scans of Herculaneum Papyri*](https://scrollprize.org/data). Surface sampling, local contrast, overlays and error maps by Ofir Itzhak Shahar. [Full credits, modifications and terms](https://ofirshahar.github.io/vesuvius-ribbon/#credits). These images are outside the MIT software license.
+Images adapted from [PHerc. 211](https://scrollprize.org/data_browser/PHerc0211) © 2026 Vesuvius Challenge, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). G. Angelotti et al., [*Vesuvius Challenge - CT Scans of Herculaneum Papyri*](https://scrollprize.org/data). Ribbon adds surface sampling, local contrast, overlays and error maps. [Full credits, modifications and terms](https://ofirshahar.github.io/vesuvius-ribbon/#credits). These images are outside the MIT software license.
+
+<details>
+<summary>Compare coverage, close area and large deviations for each method</summary>
 
 ![One continuous edge with equal coverage and screened variants](docs/wide.png)
 
+</details>
+
 Ribbon uses M7 predictions and Recto reads CT directly. The reference mesh may share evidence with M7. [Inspect the matched CT views and comparison protocol](docs/WIDE.md).
+
+## Repair a gap from both ends
+
+**Ribbon Bridge** fills a 12-row gap when the two edges share a registered mesh grid. It grows inward from both sides, blends the strips and applies a learned correction along the local surface normal. The 88 KB model runs on CPU. The command writes a separate tifxyz proposal for review.
+
+We hid rows in **366 real ATLAS patches** on PHerc. 800 and PHerc. 1203, two scrolls held out from training. Compared with growing six rows from each end and joining halfway, Bridge reduced errors over ten voxels from **1,749 to 502** across 39,528 sites. Giving each scroll equal weight, agreement within three voxels improved from **78.55% to 81.22%**. These are masked gaps with known column correspondence.
+
+<details>
+<summary>Inspect all 366 paired patch results, including the 92 declines</summary>
+
+![Paired changes in close sites for PHerc. 800 and PHerc. 1203](docs/bridge.png)
+
+</details>
+
+**Try it on PHerc. 211** with `python -m benchmark.bridge.demo --fetch` after [setup](#quick-start). The demo uses two wider strips, exports both methods as tifxyz and scores the joins. Bridge placed **132 more of 3,024 sites** within three voxels. Add `--views` for matched CT textures and XY sections.
+
+[Run the tool, see the full comparison and retrain the model](docs/BRIDGE.md) · [View all patch-level changes](docs/bridge.png). Check the numbers offline with `python -m benchmark.bridge.stats`.
 
 ## Does the extension preserve evidence of ink?
 
@@ -94,6 +132,16 @@ python -m benchmark.demo --views --fetch --out run/views
 
 The demo displays the published mesh and three Ribbon outputs. The [full comparison instructions](docs/WIDE.md#replay) add Recto and its optional fibre refinement. The sparse demo mirror covers this test only.
 
+### Try a two-ended repair
+
+Use the same cached demo inputs to compare two wider repairs on PHerc. 211.
+
+```bash
+python -m benchmark.bridge.demo --fetch
+```
+
+Open `run/bridge-demo/10/bridge.tifxyz` alongside `half.tifxyz` to inspect the join. [Use your own pair of registered edges](docs/BRIDGE.md).
+
 ### Use your own surface
 
 For example, to grow from zero-based rows 37, 38 and 39 of a mesh in increasing row order, point the command at your own registered files.
@@ -128,6 +176,11 @@ python -m ribbon seed.tifxyz m7.zarr/0 long-proposal --edge 2 --blocks 3 --risk 
 
 For two or three blocks the top-level front, checked and selected strips cover all rows. The combined score map uses the maximum so far. Numbered subdirectories contain intermediate single-block outputs. Each block starts from the preceding raw front. Rejected vertices stay masked downstream in each combined screened output. Inspect the combined outputs before any merge.
 
+## Additional experiments
+
+<details>
+<summary>Development controls, a real mesh boundary and comparisons on three scrolls</summary>
+
 ## Earlier fixed checks on the development objects
 
 On [321 ATLAS-15k patches](docs/ATLAS.md), the screen kept 72.6% of sites. At the same count per patch and step, 1.03% of accepted positions were more than ten voxels from the reference, compared with 1.65% expected when ranking by M7 support alone. The raw front and the two-row control were essentially tied at the far edge. These results support screening for review. Severe misses still survived on 38 patches.
@@ -154,6 +207,8 @@ We cut back two published meshes at six edges, grew in both directions and measu
 
 The optional checks kept 61.87% of evaluated vertices across all eight rows, with 87.42% agreement on the retained subset. In an exploratory comparison, selecting the same count separately at each distance using M7 support alone yielded 77.37%. The filters were developed after inspecting the experiment. The [full results](docs/EVALUATION.md) separate endpoint accuracy, accepted coverage and failure rates.
 
+</details>
+
 ## License and credit
 
-Ofir Itzhak Shahar developed Ribbon with AI assistance. The [MIT license](LICENSE) covers rights held by the author in the original software, documentation and two fitted coefficient files. External data, predictions, third-party software and CT-derived images remain subject to their respective terms. See [sources, model provenance and credits](docs/SOURCES.md).
+OIS-A developed Ribbon with AI assistance. The [MIT license](LICENSE) covers rights held by the author in the original software, documentation, selector coefficients and Bridge model parameters. External data, predictions, third-party software and CT-derived images remain subject to their respective terms. See [sources, model provenance and credits](docs/SOURCES.md).
