@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon · A field guide to papyrus mesh repair</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#132e30;font:17px/1.48 Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;cursor:pointer;color:inherit}
+main,footer,header{width:min(1160px,92%);margin:auto}
+header,nav,.row,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:82px}nav{gap:24px;font-size:15px}nav a{text-decoration:none}a:hover{text-decoration:underline}
+.brand{font:700 31px Georgia,serif;letter-spacing:-1.4px;display:flex;align-items:center;gap:10px}
+.micro,small,label{font: bold 12px/1.45 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.hero{background:radial-gradient(ellipse at 70% 42%,#163f42,#0c272b 68%);color:#f8f6ef;border-radius:20px;padding:29px 3.5% 30px}
+button{border:0;background:none;padding:10px 16px;border-radius:30px;font-size:15px;font-weight:600}
+button[aria-pressed=true]{background:#c2f5de;color:#093931}
+.choice{display:flex;gap:6px;border:1px solid #476062;border-radius:36px;padding:4px;color:#b9cfcf}
+.hero .micro{color:#9ccec4}
+.scene{display:grid;grid-template-columns:34% 66%;align-items:center;margin:10px 0}
+h1,h2,h3{font:normal clamp(41px,4.3vw,64px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+h2{font-size:clamp(35px,3.4vw,47px)}h3{font-size:26px}p{margin:14px 0}
+#info{color:#c7d9d6;max-width:35ch;font-size:17px}
+#drawing{width:100%;display:block}#drawing text{font-family:monospace;letter-spacing:1px;font-size:16px}
+.controls{border-top:1px solid #406063;padding-top:20px;font-size:14px;flex-wrap:wrap}
+.key{display:inline-flex;align-items:center;gap:8px}.key:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+input{accent-color:#68daba;min-width:80px;flex:1}#amount{font:14px monospace;color:#d8fff1;min-width:9ch}
+#slider{width:45%}.result{margin:44px 0;display:grid;grid-template-columns:34% 62%;gap:4%;align-items:start}
+.result .micro{color:#176656}.result p{font-size:16px;color:#42605e}
+#plot{border-top:2px solid #1f4141;padding-top:16px}select{background:#fffdf7;padding:6px 12px;border-radius:6px;border:1px solid #abb9ae;font-size:15px}
+.bar{height:18px;background:#e8e5da;border-radius:3px;overflow:hidden;margin:7px 0 15px}.bar div{height:100%;background:#116b60}
+.line{font-size:16px;font-variant-numeric:tabular-nums;flex-wrap:wrap}.line b{font-size:20px}.muted{color:#586963;font-size:14px}
+#plot .row{margin-bottom:16px;flex-wrap:wrap}#points{width:100%;height:124px;display:block;border-bottom:1px solid #c7d0c8}
+#stats{font-size:15px;margin:12px 0}#try{border-top:1px solid #99aaa3;padding:28px 0 36px;display:grid;grid-template-columns:34% 62%;gap:4%}
+pre{background:#16383a;color:#ccfbe7;padding:15px 16px;font:15px/1.45 monospace;border-radius:8px;overflow:auto}
+footer{border-top:1px solid #99aaa3;padding:24px 0 42px;font-size:14px;color:#3e5958}footer p{max-width:90ch}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:3px solid #e89951}
+@media(max-width:800px){header{height:64px}nav{gap:12px;font-size:13px}.brand{font-size:26px}.hero{padding:16px}.scene,.result,#try{display:block}.hero>.row{flex-direction:column-reverse;align-items:flex-start;gap:18px}.choice{width:100%;justify-content:space-around}button{padding:8px 10px;font-size:14px}h1{font-size:40px}#info{font-size:16px;max-width:none}.controls{gap:8px;font-size:12px}.controls .row{flex-wrap:wrap;gap:10px}#slider{width:100%;margin-top:10px}.result{margin:30px 0}#plot{margin-top:24px}.micro,label{font-size:11px}#drawing text{font-size:24px}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}}
+</style>
+<header><div class="brand"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M1 10Q12 15 17 8T33 3M1 16Q12 21 17 14T33 9M1 22Q12 27 17 20T33 15" fill="none" stroke="#127363" stroke-width="4"/></svg>Ribbon</div>
+<nav><a href="#evidence">Results</a><a href="#try">Try it</a><a href="https://github.com/OfirShahar/vesuvius-ribbon">GitHub ↗</a></nav></header>
+<main><section class="hero"><div class="row"><div class="micro">Papyrus mesh tools &nbsp; / &nbsp; Schematic</div>
+<div class="choice" role="group" aria-label="Choose a tool"><button>01 Extend</button><button>02 Screen</button><button>03 Bridge</button></div></div>
+<div class="scene"><div aria-live="polite"><h1 id="title"></h1><p id="info"></p></div>
+<svg id="drawing" viewBox="0 0 740 375" role="img"></svg></div>
+<div class="controls"><div class="row"><span class="key" style="--c:#ffca8c">Given mesh</span><span class="key" style="--c:#76e8c5">Proposal</span><span class="key" id="legend" style="--c:#b1c4bf">Open margin</span></div>
+<div class="row" id="slider"><label for="step">Inspect</label><input id="step" type="range" min="0" max="12" value="12"><output id="amount" for="step"></output></div></div>
+</section>
+<section id="evidence" class="result"><div><div class="micro" id="cohort"></div><h2 id="claim"></h2><p id="summary"></p><a id="detail">Read the comparison ↗</a></div>
+<div id="plot"><div class="row"><strong id="unit"></strong><select id="object" aria-label="Choose scroll"><option value="all">Both scrolls</option><option value="PHerc0800">PHerc. 800</option><option value="PHerc1203">PHerc. 1203</option></select></div>
+<div id="bars"></div><div id="caption" class="muted"></div>
+<div id="dist"><h3>Every masked gap</h3><div class="muted">Change in sites within three voxels, out of 108 per patch. Sorted by change.</div>
+<svg id="points" role="img" preserveAspectRatio="none"></svg><div id="stats"></div></div></div></section>
+<section id="try"><div><div class="micro">CPU demo &nbsp; / &nbsp; PHerc. 211</div><h2>Try a repair.</h2></div>
+<div><p>After <a href="https://github.com/OfirShahar/vesuvius-ribbon#quick-start">setup</a>, review the <a href="https://github.com/OfirShahar/vesuvius-ribbon/blob/main/docs/SOURCES.md">input terms</a>. This command fetches 64.8 MB of checksummed public data.</p><pre id="command"></pre><p id="use"></p></div></section>
+</main><footer><strong>Ribbon · OIS-A</strong>
+<p>The drawing is a schematic. The slider reveals the proposal and does not rerun the benchmark. The measurements below it come from withheld rows of published Vesuvius Challenge meshes. Agreement describes distance to the reference surface. Inspect the native CT before merging.</p>
+<p>Sources &nbsp; <a href="https://scrollprize.org/data_browser/PHerc0211">PHerc. 211</a> · <a href="https://huggingface.co/datasets/Qualzz20/ATLAS-15k">ATLAS-15k by Samir Lerognon</a> · <a href="https://github.com/OfirShahar/vesuvius-ribbon/blob/main/docs/SOURCES.md">Methods and credits</a></p></footer>
+<script>
+const scores={"PHerc0800":[[101,104,0,0],[103,92,0,0],[70,32,23,24],[83,57,7,8],[102,92,0,0],[91,96,0,0],[87,77,0,0],[104,106,0,0],[101,106,0,0],[97,82,2,0],[80,95,0,0],[101,101,0,0],[59,84,14,0],[95,91,0,0],[94,99,3,0],[80,84,3,0],[99,102,0,0],[100,103,0,0],[77,68,7,0],[62,77,11,0],[90,95,10,0],[95,101,0,0],[85,99,0,0],[99,100,0,0],[104,105,0,0],[86,87,1,0],[32,55,25,0],[93,93,1,0],[91,73,0,0],[102,106,0,0],[75,87,12,0],[104,106,0,0],[91,99,0,0],[100,103,0,0],[95,103,0,0],[96,99,0,0],[82,82,7,1],[102,101,0,0],[104,93,0,0],[97,76,0,3],[101,100,0,0],[86,98,7,0],[90,70,12,8],[99,103,0,0],[72,80,0,0],[107,108,0,0],[101,104,0,0],[78,54,5,2],[82,81,7,0],[93,104,0,0],[95,94,0,0],[93,91,0,0],[99,101,0,0],[103,103,0,0],[79,97,5,0],[100,100,0,0],[99,97,0,0],[89,98,0,0],[72,69,12,2],[101,106,4,0],[85,87,0,0],[107,108,0,0],[98,99,0,0],[96,103,0,0],[75,83,9,0],[35,41,14,14],[90,101,0,0],[89,101,0,0],[83,88,0,0],[90,96,0,0],[100,95,0,0],[88,96,2,0],[86,104,3,0],[46,56,25,1],[69,77,8,2],[100,106,0,0],[101,103,0,0],[100,105,0,0],[71,81,0,0],[93,96,5,0],[100,100,0,0],[85,83,1,0],[99,103,0,0],[106,108,0,0],[95,107,0,0],[84,83,0,2],[54,20,34,20],[100,101,0,0],[87,95,5,0],[96,103,0,0],[91,101,1,0],[91,103,0,0],[106,106,0,0],[100,107,0,0],[90,102,0,0],[92,82,3,0],[105,106,0,0],[93,88,0,0],[108,107,0,0],[102,106,2,0],[107,108,0,0],[104,104,0,0],[102,104,0,0],[25,33,23,2],[93,105,0,0],[84,74,0,0],[52,75,14,0],[105,107,0,0],[92,94,2,0],[107,48,0,2],[79,75,0,0],[101,104,0,0],[106,107,0,0],[100,66,0,0],[95,87,0,0],[100,75,0,0],[105,108,0,0],[103,108,0,0],[107,108,0,0],[101,100,0,0],[107,107,0,0],[89,105,0,0],[95,100,0,0],[83,103,0,0],[90,101,0,0],[84,97,9,0],[98,101,0,0],[100,101,0,0],[70,84,13,0],[100,103,0,0],[92,91,0,0],[104,107,0,0],[102,102,0,0],[104,101,0,0],[102,58,0,8],[87,86,0,0],[82,88,0,0],[50,49,40,25],[40,47,15,0],[103,105,0,0],[68,84,7,1],[81,94,3,3],[96,93,0,0],[106,107,0,0],[102,102,0,0],[74,83,0,0],[106,107,0,0],[61,54,9,7],[107,108,0,0],[97,104,3,0],[90,95,0,0],[56,58,3,1],[91,85,7,1],[97,90,0,0],[102,105,0,0],[98,105,0,0],[91,97,3,0],[94,106,0,0],[50,63,14,0],[72,43,25,0],[71,70,2,3],[81,75,0,0],[55,77,27,0],[57,74,1,6],[73,79,0,0],[97,100,0,0],[57,74,7,0],[95,100,0,0],[107,108,0,0],[102,105,1,0],[82,89,3,0],[100,107,0,0],[96,99,0,0],[97,102,0,0],[97,97,0,0],[58,73,2,0],[63,69,16,7],[97,99,0,0],[63,61,23,8],[64,84,4,0],[71,90,4,0],[70,60,25,19],[55,70,1,1],[88,101,3,0],[101,106,0,0],[35,40,30,21],[69,79,3,1],[92,101,1,0],[75,72,0,0],[71,90,5,0],[107,108,0,0],[78,74,3,0],[94,99,0,0],[90,63,2,2],[105,91,0,0],[78,102,0,0],[90,96,0,0],[98,103,0,0],[54,56,13,0],[67,81,7,0],[106,106,0,0],[67,89,13,0],[78,82,17,9],[88,97,7,0],[53,45,24,5],[60,93,3,0],[95,102,3,0],[97,90,0,0],[101,107,0,0],[88,91,0,0],[77,98,5,0],[102,106,0,0],[92,100,0,0],[92,102,1,0],[93,100,0,0],[86,68,3,1],[46,84,15,0],[105,106,0,0],[45,48,33,12],[22,23,41,19],[80,86,0,0],[94,94,0,0],[68,86,6,0],[83,78,2,2],[55,79,17,0],[102,103,0,0],[50,78,27,0],[32,28,35,15],[71,80,7,11],[104,102,0,0],[74,69,0,0],[77,79,2,0],[65,64,16,7],[31,38,19,16],[39,55,37,19],[97,93,0,0],[95,87,1,0],[59,73,19,2],[98,106,1,0],[37,46,15,7],[99,102,1,0],[91,95,0,0],[82,87,6,0],[73,75,10,1],[83,99,3,0],[95,99,6,0],[85,98,0,0],[61,71,8,4],[61,52,24,26],[72,65,10,0],[73,57,11,9],[93,94,0,0],[103,103,0,0],[50,66,14,2],[88,98,2,0],[100,103,0,0],[98,108,0,0],[98,99,0,0],[89,93,0,0],[57,48,0,1],[47,44,37,6],[89,95,0,0],[48,68,16,2],[70,63,25,3],[78,84,2,0],[53,61,7,1],[100,103,2,0],[102,97,0,0],[92,88,4,0],[75,101,14,0],[78,96,1,0],[37,46,12,0],[90,95,1,0],[79,81,17,2],[70,89,15,0],[102,106,0,0],[79,82,5,0],[85,85,7,0],[90,94,11,0],[73,83,6,0],[77,70,5,0],[107,107,0,0],[101,98,0,0],[80,100,21,0],[101,105,0,0],[85,99,0,0],[105,106,0,0],[93,95,0,0],[101,105,0,0],[87,106,0,0],[63,86,4,0],[100,107,0,0],[105,106,0,0],[105,105,0,0],[100,103,3,0],[57,52,16,9],[100,85,0,0],[95,107,0,0],[87,95,1,0],[86,86,11,0],[66,72,10,0],[100,97,0,0],[94,102,0,0],[70,73,0,0],[102,106,0,0]],"PHerc1203":[[95,101,4,0],[55,58,28,0],[102,79,0,0],[84,95,0,0],[100,100,0,0],[69,84,22,7],[93,99,0,0],[99,101,0,0],[105,104,0,0],[102,105,0,0],[82,96,4,0],[105,107,0,0],[85,88,0,0],[82,94,1,2],[107,102,0,0],[80,95,2,0],[106,107,0,0],[105,108,0,0],[100,104,3,0],[28,33,38,12],[105,104,0,0],[72,95,7,0],[62,66,8,0],[97,103,0,0],[74,83,15,0],[101,105,0,0],[59,74,6,4],[92,105,0,0],[52,55,17,0],[68,53,1,0],[105,105,1,0],[103,108,0,0],[102,106,0,0],[67,97,11,1],[97,104,0,0],[47,64,19,2],[56,53,17,5],[106,108,0,0],[61,70,10,0],[50,61,17,1],[107,108,0,0],[70,63,10,6],[96,103,0,0],[24,23,18,8],[102,100,5,1],[57,44,18,9],[104,108,0,0],[87,94,0,1],[105,106,0,0],[104,106,0,0],[107,104,0,0],[88,100,2,0],[74,78,2,1],[101,102,0,0],[99,96,0,0],[63,57,12,1],[72,82,0,1],[82,67,9,1],[99,96,3,0],[53,8,45,43],[79,69,14,0]]};
+const el=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('button')];
+const docs='https://github.com/OfirShahar/vesuvius-ribbon/blob/main/docs/';
+const modes=[
+ ['Follow one edge.','Start with three rows of a traced surface. Ribbon follows local curvature and M7 surface predictions to propose eight more rows. Neighboring paths steer together.','Proposed rows','WIDE','Open front.tifxyz in the demo track directory. Compare the extension with the published surface.'],
+ ['Choose where to stop.','The selector scores each path as it grows. Where the risk rises, Ribbon can stop early while neighboring paths continue. Toggle the screen to see what gets left out.','Omitted','RISK','Open selected.tifxyz beside front.tifxyz. Inspect the areas where the selector cut paths short.'],
+ ['Join two edges.','Start with three rows on either side of a 12-row gap in one registered mesh. Bridge grows inward, blends both estimates and uses local M7 evidence to refine the join.','Open margins','BRIDGE','In run/bridge-demo/10/ compare bridge.tifxyz with half.tifxyz. Add --views on a fresh run for CT sections and surface textures (1.17 GB total).']
+];
+let mode=2;
+function draw(){
+ const stage=+el('step').value,bridge=mode===2,screen=mode===1;
+ const nx=bridge?17:10,ny=bridge?18:23;
+ const svg=el('drawing');
+ const plot=(i,j)=>{
+  const u=i/nx,v=j/ny;
+  return [(158+520*u-94*v+12*Math.sin(5*v+u)).toFixed(1),
+    (136+169*v-61*u+36*Math.sin(u*7.5+v*1.3)+7*Math.cos(v*6+u*4)).toFixed(1)]
+ };
+ const path=(points,attr)=>'<path d="M'+points.map(p=>plot(...p).join(',')).join('L')+'" '+attr+'/>';
+ let s='';
+ function visible(i,j){
+  if(bridge)return j>=2&&j<=ny-2&&(i<=2+Math.ceil(stage/2)||i>=15-Math.floor(stage/2));
+  if(screen)return stage===0||i<=[10,10,9,9,8,7,5,5,5,7,9,10,10,10,10,8,7,7,6,7,8,10,10,10][j];
+  return i<=2+stage;
+ }
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  let anchor=i<2||(bridge&&i>=15);
+  let keep=anchor||(visible(i,j)&&visible(i+1,j)&&visible(i,j+1)&&visible(i+1,j+1));
+  let light=0.69+0.17*Math.cos(i/nx*7+j/ny*2)+0.12*Math.sin(j/ny*7+i/nx*3);
+  let fill=anchor?'#ffcb8f':keep?'#69e7c4':'none';
+  s+=path([[i,j],[i+1,j],[i+1,j+1],[i,j+1],[i,j]],'fill="'+fill+'" fill-opacity="'+light.toFixed(2)+'" stroke="'+(keep?'#0c3031':'#82aaa9')+'" stroke-opacity="'+(keep?0.76:0.28)+'" stroke-width="0.85"');
+ }
+ const indices=Array.from({length:ny+1},(_,i)=>i);
+ for(let i of (bridge?[2,15]:[2])){
+   s+=path(indices.map(j=>[i,j]),'fill="none" stroke="#ffe0b3" stroke-width="2.4"');
+   for(let j of indices){let [x,y]=plot(i,j);s+='<circle cx="'+x+'" cy="'+y+'" r="2.7" fill="#ffe0b3"/>'}
+ }
+ for(let j of indices){
+   for(let i=3;i<=(bridge?14:10);i++){
+    if(!visible(i,j))continue;
+    let [x,y]=plot(i,j);
+    s+='<circle cx="'+x+'" cy="'+y+'" r="1.65" fill="#9cf6d5"/>';
+   }
+ }
+ let labels=[[2,0,54,49,'Anchor'],bridge?[15,0,573,38,'Anchor']:[10,0,551,37,'Front']];
+ for(let [i,j,x,y,l] of labels){
+   let [a,b]=plot(i,j);
+   s+='<path d="M'+x+' '+(y+9)+'h64L'+a+' '+b+'" fill="none" stroke="#accfc7"/><text x="'+x+'" y="'+y+'" fill="#d9eee9">'+l+'</text>';
+ }
+ svg.innerHTML=s;
+ el('legend').hidden=mode===0||(screen&&!stage);
+ const label=screen?(stage?'Screen on':'Screen off'):stage+' / '+(bridge?12:8)+' rows';
+ el('amount').value=label;
+ el('slider').querySelector('label').textContent=screen?'Filter':'Reveal';
+ el('step').setAttribute('aria-valuetext',label);
+ svg.setAttribute('aria-label',modes[mode][0]+' Illustrative mesh. '+label);
+}
+function results(){
+ const bridge=mode===2,screen=mode===1;
+ el('object').hidden=el('dist').hidden=!bridge;
+ let labels,values,limit,unit;
+ if(bridge){
+  const opt=el('object').value;
+  const entries=opt==='all'?Object.values(scores).flat():scores[opt];
+  const delta=entries.map(d=>d[1]-d[0]).sort((a,b)=>a-b);
+  values=[2,3].map(k=>entries.reduce((s,x)=>s+x[k],0));
+  limit=values[0];labels=['Halfway join','Ribbon Bridge'];unit='';
+  el('unit').textContent='Sites over 10 voxels from the trace';
+  el('cohort').textContent=(opt==='all'?'PHerc. 800 + 1203':el('object').selectedOptions[0].text)+' · '+entries.length+' gaps';
+  el('claim').textContent=(100-100*values[1]/limit).toFixed(1)+'% fewer large errors';
+  el('summary').textContent='We hid 12 rows in each real patch and supplied the same anchors to both methods. Joining six rows from each side at the midpoint is the baseline. Both scrolls were held out from fitting Bridge.';
+  el('caption').textContent=(entries.length*108).toLocaleString('en-US')+' evaluated sites. Both methods proposed the same number of vertices.';
+  const vals=delta.map((n,i)=>'<rect x="'+i+'" y="'+(60-Math.max(0,n))+'" width="1" height="'+Math.max(1,Math.abs(n))+'" fill="'+(n<0?'#bc4b24':n>0?'#116b60':'#6e7e79')+'"><title>'+n+' sites</title></rect>');
+  const max=Math.max(60,...delta.map(Math.abs));
+  el('points').setAttribute('viewBox','0 '+(59-max)+' '+delta.length+' '+(max*2+2));
+  el('points').innerHTML='<path d="M0 60H'+delta.length+'" stroke="#7e9795" stroke-width=".6"/>'+vals.join('');
+  el('stats').textContent=delta.filter(n=>n<0).length+' worse   ·   '+delta.filter(n=>!n).length+' tied   ·   '+delta.filter(n=>n>0).length+' better    /    range '+delta[0]+' to +'+delta.at(-1)+' sites';
+  el('points').setAttribute('aria-label',el('stats').textContent);
+ }else{
+  el('cohort').textContent='PHerc. 211 · 52 mm edge';
+  el('claim').textContent=screen?'Less area far from the trace':'25.90 mm² more in agreement';
+  el('summary').textContent=screen?'We compared the full extension with its screened version. The selector retained 188.33 of 218.01 mm². The area with all corners within three voxels fell from 156.87 to 144.80 mm².':'We withheld 24 rows and grew three eight-row strips from one starting edge. A cell counts when all four corners fall within three voxels of the published mesh.';
+  labels=screen?['Ribbon raw','Learned stops']:['Recto with fibre step','Ribbon raw'];
+  values=screen?[6.12,0.39]:[130.97,156.87];unit=' mm²';limit=screen?6.12:218.01;
+  el('unit').textContent=screen?'Area with a corner over 10 voxels away':'Area within three voxels';
+  el('caption').textContent=screen?'Only retained cells count. Check the coverage tradeoff before choosing a strip.':'Both methods cover 218.01 mm². Ribbon uses M7 predictions. Recto reads CT directly.';
+ }
+ el('bars').innerHTML=values.map((n,i)=>'<div class="line">'+labels[i]+'<b>'+(bridge?n.toLocaleString('en-US'):n.toFixed(2))+unit+'</b></div><div class="bar"><div style="width:'+n/limit*100+'%; background:'+(i?'#116b60':'#b75b30')+'"></div></div>').join('');
+ el('detail').href=docs+(bridge?'BRIDGE':'WIDE')+'.md';
+}
+function setMode(i){
+ mode=i;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ el('title').textContent=modes[i][0];el('info').textContent=modes[i][1];
+ el('command').textContent='python -m benchmark.'+(i===2?'bridge.':'')+'demo --fetch';
+ el('use').textContent=modes[i][4];
+ el('legend').hidden=i===0;el('legend').textContent=modes[i][2];
+ el('step').max=[8,1,12][i];el('step').value=el('step').max;
+ el('try').querySelector('h2').textContent=i===2?'Try a repair.':'Try an extension.';
+ results();draw();
+}
+buttons.forEach((b,i)=>b.onclick=()=>setMode(i));
+el('step').oninput=draw;el('object').onchange=results;setMode(2);
+</script></html>
